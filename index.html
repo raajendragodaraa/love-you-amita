@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Amita 🌹</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #4a0e0e 0%, #8b1538 25%, #4a0e0e 50%, #8b1538 75%, #4a0e0e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Animated Background Elements */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 182, 193, 0.4);
+            transform: rotate(45deg);
+            animation: floatHeart linear infinite;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 182, 193, 0.4);
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart::after {
+            top: 0;
+            left: 10px;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(45deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(45deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* Rose Petals */
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: rgba(220, 20, 60, 0.5);
+            border-radius: 50% 0 50% 0;
+            animation: fallPetal linear infinite;
+        }
+        
+        @keyframes fallPetal {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Bokeh Lights */
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.4), transparent);
+            animation: bokehFloat ease-in-out infinite;
+        }
+        
+        @keyframes bokehFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(30px, -30px) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+        
+        /* Kiss Marks */
+        .kiss {
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            background: rgba(220, 20, 60, 0.3);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: fadeKiss linear infinite;
+        }
+        
+        @keyframes fadeKiss {
+            0%, 100% {
+                opacity: 0;
+                transform: rotate(0deg) scale(0.8);
+            }
+            50% {
+                opacity: 0.5;
+                transform: rotate(10deg) scale(1);
+            }
+        }
+        
+        /* Entrance Screen */
+        .entrance {
+            text-align: center;
+            opacity: 1;
+            transition: opacity 1.5s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .entrance::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.15) 0%, rgba(220, 20, 60, 0) 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.6; }
+        }
+        
+        .entrance.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .entrance h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 8rem;
+            font-weight: 400;
+            letter-spacing: 0.2rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            text-shadow: 
+                0 0 40px rgba(255, 182, 193, 0.8),
+                0 0 80px rgba(220, 20, 60, 0.4),
+                0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 
+                0 0 40px rgba(255, 182, 193, 0.8),
+                0 0 80px rgba(220, 20, 60, 0.4),
+                0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            50% { text-shadow: 
+                0 0 60px rgba(255, 182, 193, 1),
+                0 0 100px rgba(220, 20, 60, 0.6),
+                0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        .entrance p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #ffccd5;
+            margin-bottom: 4rem;
+            font-weight: 400;
+            letter-spacing: 0.15rem;
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .enter-btn {
+            position: relative;
+            width: 200px;
+            height: 180px;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.5), rgba(139, 0, 0, 0.5));
+            cursor: pointer;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 30px rgba(220, 20, 60, 0.4),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            border: none;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(
+                50% 15%,
+                61% 6%, 72% 2%, 83% 2%, 91% 7%, 96% 15%, 98% 25%,
+                99% 35%, 98% 45%, 95% 55%, 90% 65%, 83% 75%, 75% 83%,
+                65% 90%, 55% 95%, 50% 97%,
+                45% 95%, 35% 90%, 25% 83%, 17% 75%, 10% 65%, 5% 55%,
+                2% 45%, 1% 35%, 2% 25%, 4% 15%, 9% 7%, 17% 2%, 28% 2%, 39% 6%
+            );
+            overflow: visible;
+        }
+        
+        .enter-btn span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        
+        .enter-btn::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.8), rgba(220, 20, 60, 0.8));
+            clip-path: polygon(
+                50% 15%,
+                61% 6%, 72% 2%, 83% 2%, 91% 7%, 96% 15%, 98% 25%,
+                99% 35%, 98% 45%, 95% 55%, 90% 65%, 83% 75%, 75% 83%,
+                65% 90%, 55% 95%, 50% 97%,
+                45% 95%, 35% 90%, 25% 83%, 17% 75%, 10% 65%, 5% 55%,
+                2% 45%, 1% 35%, 2% 25%, 4% 15%, 9% 7%, 17% 2%, 28% 2%, 39% 6%
+            );
+            z-index: -1;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+        
+        .enter-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .enter-btn:hover {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.8), rgba(139, 0, 0, 0.7));
+            box-shadow: 
+                0 8px 50px rgba(220, 20, 60, 0.7),
+                inset 0 0 40px rgba(255, 255, 255, 0.2);
+            transform: scale(1.08);
+        }
+        
+        .enter-btn:hover::after {
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+        
+        .enter-btn:active {
+            transform: scale(1.02);
+        }
+        
+        /* Garden Container */
+        .garden {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+            z-index: 5;
+        }
+        
+        .garden.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Rose Container */
+        .roses-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10rem;
+        }
+        
+        /* Individual Rose */
+        .rose {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: drop-shadow(0 10px 30px rgba(220, 20, 60, 0.4));
+        }
+        
+        .rose:hover {
+            transform: scale(1.15) translateY(-10px);
+            filter: drop-shadow(0 15px 40px rgba(220, 20, 60, 0.7));
+        }
+        
+        .rose.viewed {
+            opacity: 0.5;
+            filter: drop-shadow(0 5px 15px rgba(220, 20, 60, 0.2));
+        }
+        
+        .rose.bloomed {
+            animation: bloom 0.8s ease-out;
+        }
+        
+        @keyframes bloom {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.3) rotate(5deg);
+            }
+            100% {
+                transform: scale(1.2) rotate(0deg);
+            }
+        }
+        
+        /* Rose Image */
+        .rose-img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+        
+        /* Message Card */
+        .message-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(20, 20, 20, 0.95);
+            border: 2px solid #dc143c;
+            padding: 3rem 4rem;
+            max-width: 600px;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 60px rgba(220, 20, 60, 0.4);
+        }
+        
+        .message-card.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        
+        .message-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            line-height: 2.2rem;
+            color: #ffebe9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            white-space: pre-line;
+        }
+        
+        .close-btn {
+            padding: 0.8rem 2.5rem;
+            background: rgba(220, 20, 60, 0.3);
+            border: 1px solid #dc143c;
+            color: #ffebe9;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: rgba(220, 20, 60, 0.5);
+            box-shadow: 0 0 20px rgba(220, 20, 60, 0.3);
+        }
+        
+        /* Final Reveal */
+        .final-reveal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4a0e0e 0%, #8b1538 25%, #4a0e0e 50%, #8b1538 75%, #4a0e0e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        
+        .final-reveal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .final-content {
+            text-align: center;
+            max-width: 700px;
+            padding: 3rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .final-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #ffebe9;
+            font-weight: 400;
+        }
+        
+        .final-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            line-height: 2.5rem;
+            color: #ffebe9;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Closing Screen */
+        .closing {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4a0e0e 0%, #8b1538 50%, #4a0e0e 100%);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 3s ease;
+        }
+        
+        .closing.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .closing-content {
+            text-align: center;
+        }
+        
+        .closing-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #ffebe9;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            line-height: 2.8rem;
+        }
+        
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #d4a5a5;
+            font-style: italic;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Effects -->
+    <div class="bg-effects" id="bgEffects"></div>
+    
+    <!-- Entrance Screen -->
+    <div class="entrance" id="entrance">
+        <h1>Amita</h1>
+        <p>A garden blooms for you</p>
+        <button class="enter-btn" onclick="enterGarden()"><span>Enter</span></button>
+    </div>
+    
+    <!-- Garden -->
+    <div class="garden" id="garden">
+        <div class="roses-container">
+            <div class="rose" onclick="showMessage(0)">
+                <img src="rose.png" class="rose-img" alt="Rose 1">
+            </div>
+            
+            <div class="rose" onclick="showMessage(1)">
+                <img src="rose.png" class="rose-img" alt="Rose 2">
+            </div>
+            
+            <div class="rose" onclick="showMessage(2)">
+                <img src="rose.png" class="rose-img" alt="Rose 3">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Message Card -->
+    <div class="message-card" id="messageCard">
+        <p id="messageText"></p>
+        <button class="close-btn" onclick="closeMessage()">Close</button>
+    </div>
+    
+    <!-- Final Reveal -->
+    <div class="final-reveal" id="finalReveal">
+        <div class="bg-effects" id="bgEffectsFinal"></div>
+        <div class="final-content">
+            <h2>💝</h2>
+            <p>Amita, tum meri zindagi ka sabse pyaara hissa ho.</p>
+            <p>Tum aayi aur sab kuch thoda aur bright, thoda aur meaningful ho gaya.</p>
+            <p>Tumhare saath future imagine karna itna easy lagta hai.</p>
+            <p>Har hasi, har baat, har choti si memory mere liye priceless hai.</p>
+            <p>Main hamesha tumhara haath pakad ke chalna chahta hoon.</p>
+            <p>Aaj Rose Day pe bas itna — I love you more than words can explain. ❤️</p>
+        </div>
+    </div>
+    
+    <!-- Closing Screen -->
+    <div class="closing" id="closing">
+        <div class="closing-content">
+            <p>This garden is yours to keep.</p>
+            <p>Happy Rose Day, Amita.</p>
+            <p class="signature">— Rajendra</p>
+        </div>
+    </div>
+    
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="background_music.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const messages = [
+            "Tum meri life ka sabse beautiful surprise ho.\nJab bhi tum muskurati ho, mera din automatically better ho jaata hai.\nSach kahu toh, tum meri peace ho.",
+            "Tumhare saath simple moments bhi special lagte hain.\nTumhari awaaz sunte hi saari tension dissolve ho jaati hai.\nI feel the safest when I'm with you.",
+            "Tum sirf meri girlfriend nahi, meri best friend bhi ho.\nTum mujhe har din thoda aur better insaan bana deti ho.\nLoving you feels natural, effortless, and forever wala."
+        ];
+        
+        let viewedRoses = [false, false, false];
+        let music;
+        
+        // Create animated background elements
+        function createBackgroundEffects() {
+            const bgEffects = document.getElementById('bgEffects');
+            
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (15 + Math.random() * 15) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                bgEffects.appendChild(heart);
+            }
+            
+            // Create rose petals
+            for (let i = 0; i < 20; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (10 + Math.random() * 10) + 's';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                bgEffects.appendChild(petal);
+            }
+            
+            // Create bokeh lights
+            for (let i = 0; i < 12; i++) {
+                const bokeh = document.createElement('div');
+                bokeh.className = 'bokeh';
+                const size = 50 + Math.random() * 100;
+                bokeh.style.width = size + 'px';
+                bokeh.style.height = size + 'px';
+                bokeh.style.left = Math.random() * 100 + '%';
+                bokeh.style.top = Math.random() * 100 + '%';
+                bokeh.style.animationDuration = (8 + Math.random() * 8) + 's';
+                bokeh.style.animationDelay = Math.random() * 5 + 's';
+                bgEffects.appendChild(bokeh);
+            }
+            
+            // Create kiss marks
+            for (let i = 0; i < 6; i++) {
+                const kiss = document.createElement('div');
+                kiss.className = 'kiss';
+                kiss.style.left = Math.random() * 100 + '%';
+                kiss.style.top = Math.random() * 100 + '%';
+                kiss.style.animationDuration = (12 + Math.random() * 8) + 's';
+                kiss.style.animationDelay = Math.random() * 6 + 's';
+                bgEffects.appendChild(kiss);
+            }
+        }
+        
+        function enterGarden() {
+            const entrance = document.getElementById('entrance');
+            const garden = document.getElementById('garden');
+            
+            // Start music
+            music = document.getElementById('bgMusic');
+            music.volume = 0.3;
+            music.play().catch(e => console.log('Audio autoplay prevented - click to enable'));
+            
+            entrance.classList.add('hidden');
+            setTimeout(() => {
+                entrance.style.display = 'none';
+                garden.classList.add('active');
+            }, 1500);
+        }
+        
+        function showMessage(index) {
+            const rose = document.querySelectorAll('.rose')[index];
+            const messageCard = document.getElementById('messageCard');
+            const messageText = document.getElementById('messageText');
+            
+            if (!rose.classList.contains('bloomed')) {
+                rose.classList.add('bloomed');
+            }
+            
+            messageText.innerText = messages[index];
+            messageCard.classList.add('active');
+            
+            viewedRoses[index] = true;
+            rose.classList.add('viewed');
+        }
+        
+        function closeMessage() {
+            const messageCard = document.getElementById('messageCard');
+            messageCard.classList.remove('active');
+            
+            // Check if all roses viewed
+            if (viewedRoses.every(v => v === true)) {
+                setTimeout(showFinalReveal, 1000);
+            }
+        }
+        
+        function showFinalReveal() {
+            const garden = document.getElementById('garden');
+            const finalReveal = document.getElementById('finalReveal');
+            
+            // Hide garden immediately to prevent flash
+            garden.style.opacity = '0';
+            setTimeout(() => {
+                garden.style.display = 'none';
+            }, 500);
+            
+            // Create background effects for final reveal screen
+            createBackgroundEffectsForFinal();
+            
+            finalReveal.classList.add('active');
+            
+            // Increased time from 12s to 20s for reading the message
+            setTimeout(showClosing, 20000);
+        }
+        
+        // Create background effects for final reveal screen
+        function createBackgroundEffectsForFinal() {
+            const bgEffectsFinal = document.getElementById('bgEffectsFinal');
+            
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (15 + Math.random() * 15) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                bgEffectsFinal.appendChild(heart);
+            }
+            
+            // Create rose petals
+            for (let i = 0; i < 20; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (10 + Math.random() * 10) + 's';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                bgEffectsFinal.appendChild(petal);
+            }
+            
+            // Create bokeh lights
+            for (let i = 0; i < 12; i++) {
+                const bokeh = document.createElement('div');
+                bokeh.className = 'bokeh';
+                const size = 50 + Math.random() * 100;
+                bokeh.style.width = size + 'px';
+                bokeh.style.height = size + 'px';
+                bokeh.style.left = Math.random() * 100 + '%';
+                bokeh.style.top = Math.random() * 100 + '%';
+                bokeh.style.animationDuration = (8 + Math.random() * 8) + 's';
+                bokeh.style.animationDelay = Math.random() * 5 + 's';
+                bgEffectsFinal.appendChild(bokeh);
+            }
+            
+            // Create kiss marks
+            for (let i = 0; i < 6; i++) {
+                const kiss = document.createElement('div');
+                kiss.className = 'kiss';
+                kiss.style.left = Math.random() * 100 + '%';
+                kiss.style.top = Math.random() * 100 + '%';
+                kiss.style.animationDuration = (12 + Math.random() * 8) + 's';
+                kiss.style.animationDelay = Math.random() * 6 + 's';
+                bgEffectsFinal.appendChild(kiss);
+            }
+        }
+        
+        function showClosing() {
+            const finalReveal = document.getElementById('finalReveal');
+            const closing = document.getElementById('closing');
+            
+            // Start fading out final reveal
+            finalReveal.style.opacity = '0';
+            
+            // Wait for fade out, then show closing
+            setTimeout(() => {
+                finalReveal.style.display = 'none';
+                closing.classList.add('active');
+            }, 2000);
+        }
+        
+        // Initialize
+        createBackgroundEffects();
+    </script>
+</body>
+</html>
